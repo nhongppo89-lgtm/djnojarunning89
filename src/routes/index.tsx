@@ -18,7 +18,7 @@ import {
   artist,
   booking,
   gallery,
-  genres,
+  bookingSchedule,
   heroIntro,
   heroLines,
   heroPortrait,
@@ -47,13 +47,9 @@ function ArtistHome() {
     let frame = 0
 
     const updateScroll = () => {
-      if (motionPreference.matches) {
-        root.style.setProperty('--hero-progress', '0')
-        return
-      }
       if (frame) return
       frame = requestAnimationFrame(() => {
-        const progress = Math.min(window.scrollY / window.innerHeight, 1)
+        const progress = motionPreference.matches ? 0 : Math.max(0, Math.min(window.scrollY / window.innerHeight, 1))
         root.style.setProperty('--hero-progress', progress.toString())
         frame = 0
       })
@@ -73,15 +69,19 @@ function ArtistHome() {
     )
 
     sections.forEach((section) => observer.observe(section))
-    window.addEventListener('scroll', updateScroll, { passive: true })
-    motionPreference.addEventListener('change', updateScroll)
-    updateScroll()
+    const syncMotion = () => {
+      window.removeEventListener('scroll', updateScroll)
+      if (!motionPreference.matches) window.addEventListener('scroll', updateScroll, { passive: true })
+      updateScroll()
+    }
+    motionPreference.addEventListener('change', syncMotion)
+    syncMotion()
 
     return () => {
       sections.forEach((section) => observer.unobserve(section))
       observer.disconnect()
       window.removeEventListener('scroll', updateScroll)
-      motionPreference.removeEventListener('change', updateScroll)
+      motionPreference.removeEventListener('change', syncMotion)
       if (frame) cancelAnimationFrame(frame)
     }
   }, [])
@@ -177,13 +177,17 @@ function ArtistHome() {
       </dialog>
 
       <section id="home" className="hero scene" aria-labelledby="hero-title" tabIndex={-1}>
-        <div className="winter-atmosphere" aria-hidden="true"><i /><i /></div>
+        <div className="club-light" aria-hidden="true">
+          <i className="club-light__beam" />
+          <i className="club-light__beam club-light__beam--reverse" />
+          <i className="club-light__leds" />
+        </div>
         <div className="hero-image-wrap">
           <div className="portrait-code" aria-hidden="true">N.O. / STREET TO SYSTEM<span>THAI / LAO REMIX</span></div>
           <img
             src={imageUrl(heroPortrait.src, 900)}
             srcSet={`${imageUrl(heroPortrait.src, 400)} 400w, ${imageUrl(heroPortrait.src, 700)} 700w, ${imageUrl(heroPortrait.src, 1086)} 1086w`}
-            sizes="(min-width: 1352px) 624px, (min-width: 720px) calc((100vw - 104px) / 2), (min-width: 600px) 560px, calc(100vw - 40px)"
+            sizes="(min-width: 1352px) 600px, (min-width: 720px) 44vw, (min-width: 550px) 470px, calc(100vw - 56px)"
             alt={heroPortrait.alt}
             width={heroPortrait.width}
             height={heroPortrait.height}
@@ -234,24 +238,17 @@ function ArtistHome() {
         </div>
       </section>
 
-      <section id="sound" className="sound scene" aria-labelledby="sound-title" tabIndex={-1}>
-        <div className="content-shell">
-          <div className="sound-heading">
-            <p className="eyebrow">ตอนนี้เปิดประมาณนี้</p>
-            <h2 id="sound-title">ช่วงนี้ผม<br />เล่นอะไรบ้าง</h2>
+      <section id="sound" className="schedule scene" aria-labelledby="schedule-title" tabIndex={-1}>
+        <div className="content-shell schedule-layout">
+          <div className="schedule-heading" lang="en">
+            <p className="eyebrow">DECEMBER 2026</p>
+            <h2 id="schedule-title">DJ Booking Schedule</h2>
           </div>
-          <p className="sound-note">THAI / LAO REMIX คือแนวหลักที่เล่นตอนนี้ ส่วน HIP-HOP · R&amp;B · EDM · OPEN FORMAT คือแนวที่กำลังเรียนรู้และลองเล่น ไม่ใช่แนวที่เชี่ยวชาญ</p>
-          <div className="genre-list">
-            {genres.map((genre, index) => (
-              <div className={`genre-row ${genre.main ? '' : 'genre-row--exploring'}`} key={genre.name}>
-                <span className="genre-index">0{index + 1}</span>
-                <h3>{genre.name}{!genre.main && <small>EXPLORING</small>}</h3>
-                <p>{genre.note}</p>
-                <span className="genre-pulse" aria-hidden="true" />
-              </div>
+          <ul className="schedule-list" role="list" lang="en">
+            {bookingSchedule.map(({ date, label, event }) => (
+              <li key={date}><time dateTime={date}>{label}</time><span>{event}</span></li>
             ))}
-          </div>
-          <p className="sound-note sound-note--after">แนวที่กำลังเรียนรู้ (Exploring) คือแนวที่ผมกำลังฝึกและหัดเล่นเพิ่ม ยังไม่ใช่ของหลัก</p>
+          </ul>
         </div>
       </section>
 

@@ -15,15 +15,17 @@ export function ThemeControl() {
     if (!ready) return
     const apply = () => {
       const theme = mode === 'auto' ? bangkokTheme() : mode
+      if (document.documentElement.dataset.themeReady && document.documentElement.dataset.theme === theme) return
       document.documentElement.dataset.theme = theme
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#080f20' : '#edf6ff')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#101c30' : '#edf6ff')
     }
     apply()
+    document.documentElement.dataset.themeReady = 'true'
+    if (mode !== 'auto') return
     // Also catches a sleeping tab or a corrected device clock.
     const timer = window.setInterval(apply, 1000)
     document.addEventListener('visibilitychange', apply)
     window.addEventListener('focus', apply)
-    document.documentElement.dataset.themeReady = 'true'
     return () => {
       clearInterval(timer)
       document.removeEventListener('visibilitychange', apply)
@@ -43,7 +45,7 @@ export function ThemeControl() {
         ['day', 'Day', Sun, 'กลางวัน'],
         ['night', 'Night', Moon, 'กลางคืน'],
       ] as const).map(([value, label, Icon, description]) => (
-        <button key={value} type="button" aria-label={description} aria-pressed={ready && mode === value} onClick={() => select(value)}>
+        <button key={value} type="button" aria-label={description} aria-pressed={ready && mode === value} disabled={!ready} onClick={() => select(value)}>
           <Icon size={13} aria-hidden="true" /><span>{label}</span>
         </button>
       ))}
