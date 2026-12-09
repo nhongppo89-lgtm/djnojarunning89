@@ -3,7 +3,7 @@ import '../styles.css'
 import { themeBootstrap } from '@/lib/theme'
 
 const title = 'DJ N.O. จะRunning — เอ็นโอจะรันนิ่ง | DJ Portfolio'
-const description = 'DJ N.O. จะRunning — เอ็นโอจะรันนิ่ง DJ หน้าใหม่จากประเทศไทย สาย Thai / Lao Remix และ Nonstop Mix กำลังสร้าง Sound ของตัวเอง รับเล่นงาน Pub, Birthday, Event, Banquet และ Social Gathering'
+const description = 'DJ N.O. จะRunning — เอ็นโอจะรันนิ่ง DJ หน้าใหม่จากประเทศไทย สายยกล้อ, Thai Remix และ Nonstop Mix กำลังสร้าง Sound ของตัวเอง รับเล่นงาน Pub, Birthday, Event, Banquet และ Social Gathering'
 
 export const Route = createRootRoute({
   head: () => ({
