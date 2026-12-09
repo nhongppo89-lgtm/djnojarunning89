@@ -183,7 +183,7 @@ function ArtistHome() {
           <i className="club-light__leds" />
         </div>
         <div className="hero-image-wrap">
-          <div className="portrait-code" aria-hidden="true">N.O. / STREET TO SYSTEM<span>THAI / LAO REMIX</span></div>
+          <div className="portrait-code" aria-hidden="true">N.O. / STREET TO SYSTEM<span>ยกล้อ ,THAI REMIX</span></div>
           <img
             src={imageUrl(heroPortrait.src, 900)}
             srcSet={`${imageUrl(heroPortrait.src, 400)} 400w, ${imageUrl(heroPortrait.src, 700)} 700w, ${imageUrl(heroPortrait.src, 1086)} 1086w`}
@@ -198,7 +198,7 @@ function ArtistHome() {
         <div className="running-line running-line--two" aria-hidden="true" />
         <div className="hero-content content-shell">
           <p className="season-label"><span className="day-label">WINTER STREET ENERGY</span><span className="night-label">NEON DJ ENERGY</span></p>
-          <p className="eyebrow">THAI / LAO REMIX</p>
+          <p className="eyebrow">ยกล้อ ,THAI REMIX</p>
           <h1 id="hero-title" aria-label={artist.name}><span>DJ N.O.</span><span className="running-word">จะRunning</span></h1>
           <p className="street-tag">STREET <span>→</span> SYSTEM / ยัง Running อยู่</p>
           <p className="thai-name">เอ็นโอจะรันนิ่ง</p>
