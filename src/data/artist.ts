@@ -16,7 +16,7 @@ export const artist = {
 export const navigation = [
   { id: 'home', label: 'หน้าแรก' },
   { id: 'about', label: 'รู้จัก N.O.' },
-  { id: 'sound', label: 'แนวเพลง' },
+  { id: 'sound', label: 'ตารางงาน' },
   { id: 'live', label: 'ผลงาน DJ' },
   { id: 'mixes', label: 'Mix' },
   { id: 'video', label: 'วิดีโอ' },
@@ -46,14 +46,9 @@ export const heroLines = [
   'เข้ามาแล้วก็ลองฟังดิ',
 ] as const
 
-export const genres = [
-  { name: 'THAI REMIX', note: 'เพลงไทยที่คุ้น แต่จัดทางใหม่', main: true },
-  { name: 'LAO REMIX', note: 'จังหวะลาวที่หยิบมาไหลต่อกัน', main: true },
-  { name: 'NONSTOP MIX', note: 'เปิดยาว ฟังต่อได้เรื่อย ๆ', main: true },
-  { name: 'HIP-HOP', note: 'แนวที่กำลังเรียนรู้ ยังลองอยู่', main: false },
-  { name: 'R&B', note: 'แนวที่กำลังเรียนรู้ ยังลองอยู่', main: false },
-  { name: 'EDM', note: 'แนวที่กำลังเรียนรู้ ยังลองอยู่', main: false },
-  { name: 'OPEN FORMAT', note: 'อ่านห้อง แล้วเลือกเพลงให้เข้ากับงาน', main: false },
+export const bookingSchedule = [
+  { date: '2026-12-11', label: '11 DEC', event: 'Private Party' },
+  { date: '2026-12-23', label: '23 DEC', event: 'Private Party' },
 ] as const
 
 export const liveEvents = [
