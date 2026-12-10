@@ -47,7 +47,7 @@ export const heroLines = [
 ] as const
 
 export const bookingSchedule = [
-  { date: '2026-12-11', label: '11 DEC', event: 'Private Party' },
+  { date: '2026-12-18', label: '18 DEC', event: 'Private Party' },
   { date: '2026-12-23', label: '23 DEC', event: 'Private Party' },
 ] as const
 
